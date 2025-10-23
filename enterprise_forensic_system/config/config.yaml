@@ -1,0 +1,187 @@
+# Enterprise Forensic System - Configuration
+# This file contains non-sensitive configuration
+# Sensitive values should be in .env file
+
+system:
+  name: "Enterprise Forensic Investigation System"
+  version: "2.0.0"
+  description: "Advanced forensic analysis platform for IP theft and financial fraud investigation"
+
+investigation:
+  case_name: "IP Theft and Financial Fraud Investigation"
+  case_id: "CASE-2025-001"
+  investigator: "Brent Michael Škoda"
+  start_date: "1985-08-20"
+  end_date: "2025-12-31"
+
+  # Target entities for analysis
+  entities:
+    individuals:
+      - "Brent Michael Škoda"
+      - "Brent Michael Skoda"
+      - "Brent M. Škoda"
+      - "Jamie Salter"
+
+    companies:
+      - "ŠKODA INNOVATIONS LLC"
+      - "SKODA AUTO LLC"
+      - "AHKEO LABS"
+      - "VAPERGY INTERNATIONAL LLC"
+      - "TREFIT"
+      - "COLLEGE FITNESS LLC"
+      - "Authentic Brands Group"
+      - "ABG"
+      - "Philip Morris International"
+      - "PMI"
+      - "British American Tobacco"
+      - "BAT"
+      - "JUUL Labs"
+      - "FOLEY & LARDNER LLP"
+
+  jurisdictions:
+    - "United States"
+    - "European Union"
+    - "Asia Pacific"
+    - "Global"
+
+analysis:
+  modules:
+    - name: "patent_analysis"
+      enabled: true
+      priority: "CRITICAL"
+    - name: "blockchain_forensics"
+      enabled: true
+      priority: "CRITICAL"
+    - name: "corporate_network_analysis"
+      enabled: true
+      priority: "HIGH"
+    - name: "financial_flow_analysis"
+      enabled: true
+      priority: "CRITICAL"
+    - name: "ip_theft_detection"
+      enabled: true
+      priority: "CRITICAL"
+    - name: "graph_analysis"
+      enabled: true
+      priority: "HIGH"
+
+  parameters:
+    max_cycles: 1000
+    cycle_sleep_seconds: 1
+    max_concurrent_tasks: 10
+    enable_continuous_learning: true
+    enable_pattern_detection: true
+
+data_sources:
+  local:
+    patterns:
+      - "**/*.zip"
+      - "**/*.json"
+      - "**/*.txt"
+      - "**/*.md"
+      - "**/*.log"
+      - "**/*.csv"
+    max_file_size_mb: 100
+
+  apis:
+    uspto:
+      enabled: true
+      timeout: 30
+      max_retries: 4
+
+    chainalysis:
+      enabled: true
+      timeout: 30
+      max_retries: 4
+
+    opencorporates:
+      enabled: true
+      timeout: 30
+      max_retries: 4
+
+    sec_edgar:
+      enabled: true
+      timeout: 30
+      max_retries: 4
+
+    blockchain:
+      enabled: true
+      networks:
+        - bitcoin
+        - ethereum
+        - other_chains
+      timeout: 30
+      max_retries: 4
+
+graph_analysis:
+  types:
+    - hypergraph
+    - knowledge_graph
+    - wallet_graph
+    - transaction_graph
+
+  algorithms:
+    - tetrahedral_decomposition
+    - community_detection
+    - centrality_analysis
+    - path_analysis
+    - anomaly_detection
+
+  limits:
+    max_nodes: 1000000
+    max_edges: 10000000
+    max_analysis_depth: 10
+
+output:
+  formats:
+    - json
+    - csv
+    - parquet
+    - pdf_report
+
+  destinations:
+    - file_system
+    - database
+    - s3
+
+  retention:
+    results_days: 365
+    logs_days: 90
+    raw_data_days: 180
+
+monitoring:
+  enable_prometheus: true
+  enable_grafana: true
+  enable_alerting: true
+
+  metrics:
+    - task_completion_rate
+    - api_success_rate
+    - analysis_duration
+    - data_volume_processed
+    - insights_generated
+
+  alerts:
+    - type: "task_failure"
+      threshold: 5
+      window_minutes: 10
+    - type: "api_error"
+      threshold: 10
+      window_minutes: 5
+    - type: "analysis_anomaly"
+      threshold: 3
+      window_minutes: 60
+
+security:
+  enable_encryption: true
+  enable_audit_logging: true
+  enable_access_control: true
+
+  encryption:
+    algorithm: "AES-256-GCM"
+    key_rotation_days: 90
+
+  audit:
+    log_all_api_calls: true
+    log_all_data_access: true
+    log_all_analysis_runs: true
